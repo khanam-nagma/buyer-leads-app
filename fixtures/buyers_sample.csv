@@ -1,0 +1,15 @@
+fullName,email,phone,city,propertyType,bhk,purpose,budgetMin,budgetMax,timeline,source,notes,tags,status
+John Doe,john@example.com,9876543210,Chandigarh,Apartment,2,Buy,5000000,8000000,0-3m,Website,Prefers north-facing; budget flexible,family|near-metro,New
+Aarav Singh,aarav.singh@example.com,9890011223,Mohali,Villa,4,Buy,10000000,15000000,3-6m,Referral,Wants gated community; corner plot preferred,high-budget|gated-community,Qualified
+Sara Khan,sara.khan@example.com,9811122233,Zirakpur,Apartment,1,Rent,15000,25000,0-3m,Website,Needs furnished; near IT park,furnished|it-park,Contacted
+Rohan Mehta,,9822233344,Panchkula,Plot,,Buy,3000000,5000000,>6m,Walk-in,Open to 200-250 sq yd; east road preferred,plot|east-road,New
+Neha Gupta,neha.gupta@example.com,9833344455,Chandigarh,Office,,Rent,50000,80000,0-3m,Call,Needs 1000-1200 sq ft; parking required,office|parking,Contacted
+Vikram Patel,vikram.patel@example.com,9844455566,Mohali,Apartment,3,Buy,6000000,7500000,3-6m,Referral,Wants clubhouse and gym; top floor ok,amenities|gym,Visited
+Priya Sharma,priya.sharma@example.com,9855566677,Chandigarh,Villa,3,Buy,18000000,22000000,>6m,Website,Luxury spec; brand new preferred,luxury|brand-new,Negotiation
+Kunal Verma,kunal.verma@example.com,9866677788,Zirakpur,Retail,,Rent,40000,60000,0-3m,Other,High footfall area; corner preferred,retail|footfall,Qualified
+Rita Das,rita.das@example.com,9877788899,Mohali,Apartment,Studio,Rent,12000,18000,0-3m,Website,Pet friendly; ground floor preferred,pet-friendly|ground-floor,New
+Aditya Rao,aditya.rao@example.com,9888899900,Panchkula,Apartment,2,Buy,3500000,4500000,3-6m,Call,Near school; modular kitchen preferred,school|kitchen,Converted
+Meera Iyer,meera.iyer@example.com,9812233445,Other,Plot,,Buy,2500000,3500000,3-6m,Referral,Township plot; west facing ok,township,New
+Sanjay Kapoor,sanjay.kapoor@example.com,9822344556,Chandigarh,Apartment,4,Buy,9000000,11000000,0-3m,Walk-in,Two car parking; corner unit,parking|corner,Contacted
+Anita Joshi,anita.joshi@example.com,9833455667,Mohali,Office,,Buy,7000000,9000000,>6m,Website,IT hub location; shell and core ok,office|it-hub,Dropped
+

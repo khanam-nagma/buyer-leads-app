@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id      String         @id @default(uuid())
+  email   String         @unique
+  name    String?
+  role    UserRole       @default(USER)
+  passwordHash String?
+  buyers  Buyer[]
+  history BuyerHistory[] @relation("ChangedByHistory")
+}
+
+model Buyer {
+  id           String       @id @default(uuid())
+  fullName     String
+  email        String?
+  phone        String
+  city         City
+  propertyType PropertyType
+  bhk          BHK?
+  purpose      Purpose
+  budgetMin    Int?
+  budgetMax    Int?
+  timeline     Timeline
+  source       Source
+  status       Status       @default(New)
+  notes        String?
+  tags         String? // Comma-separated tags
+  ownerId      String
+  owner        User         @relation(fields: [ownerId], references: [id])
+  updatedAt    DateTime     @updatedAt
+
+  history BuyerHistory[]
+
+  @@index([city])
+  @@index([status])
+  @@index([timeline])
+  @@index([updatedAt])
+}
+
+model BuyerHistory {
+  id        String   @id @default(uuid())
+  buyerId   String
+  buyer     Buyer    @relation(fields: [buyerId], references: [id])
+  changedBy String
+  user      User     @relation("ChangedByHistory", fields: [changedBy], references: [id])
+  changedAt DateTime @default(now())
+  diff      Json
+}
+
+enum City {
+  Chandigarh
+  Mohali
+  Zirakpur
+  Panchkula
+  Other
+}
+
+enum PropertyType {
+  Apartment
+  Villa
+  Plot
+  Office
+  Retail
+}
+
+enum BHK {
+  Studio
+  One    @map("1")
+  Two    @map("2")
+  Three  @map("3")
+  Four   @map("4")
+}
+
+enum Purpose {
+  Buy
+  Rent
+}
+
+enum Timeline {
+  ZERO_TO_3M  @map("0-3m")
+  THREE_TO_6M @map("3-6m")
+  GT_6M       @map(">6m")
+  Exploring
+}
+
+enum Source {
+  Website
+  Referral
+  Walk_in  @map("Walk-in")
+  Call
+  Other
+}
+
+enum Status {
+  New
+  Qualified
+  Contacted
+  Visited
+  Negotiation
+  Converted
+  Dropped
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
