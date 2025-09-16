@@ -6,20 +6,16 @@ import { buyerSchema } from "@/validation/buyer";
 import { rateLimit } from "@/lib/ratelimit";
 import { headers } from "next/headers";
 
-export async function GET(
-  _req: NextRequest,
-  { params }: { params: { id: string } }
-) {
+
+export async function GET(_req: NextRequest, { params }: { params: any }) {
   const buyer = await prisma.buyer.findUnique({ where: { id: params.id } });
   if (!buyer)
     return NextResponse.json({ message: "Not found" }, { status: 404 });
   return NextResponse.json(buyer);
 }
 
-export async function DELETE(
-  _req: NextRequest,
-  { params }: { params: { id: string } }
-) {
+
+export async function DELETE(_req: NextRequest, { params }: { params: any }) {
   const user = await getCurrentUser();
   const current = await prisma.buyer.findUnique({ where: { id: params.id } });
   if (!current)
@@ -30,10 +26,8 @@ export async function DELETE(
   return NextResponse.json({ ok: true });
 }
 
-export async function PATCH(
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) {
+
+export async function PATCH(req: NextRequest, { params }: { params: any }) {
   const h = await headers();
   const ip = h.get("x-forwarded-for") || "unknown";
   if (!rateLimit(`update:${ip}`, 20))
@@ -48,6 +42,7 @@ export async function PATCH(
   if (current.ownerId !== user.id)
     return NextResponse.json({ message: "Forbidden" }, { status: 403 });
 
+
   if (
     updatedAt &&
     new Date(updatedAt).getTime() !== new Date(current.updatedAt).getTime()
@@ -57,6 +52,7 @@ export async function PATCH(
       { status: 409 }
     );
   }
+
 
   const normalizedInput = {
     // default required fields to current if omitted
@@ -79,6 +75,7 @@ export async function PATCH(
     tags: Array.isArray(input.tags) ? input.tags : [],
   };
 
+
   const parsed = buyerSchema.safeParse(normalizedInput);
   if (!parsed.success) {
     return NextResponse.json(
@@ -91,6 +88,7 @@ export async function PATCH(
     );
   }
   const data = parsed.data;
+
 
   const timelineMap: Record<string, $Enums.Timeline> = {
     "0-3m": "ZERO_TO_3M",
@@ -115,6 +113,7 @@ export async function PATCH(
     Other: "Other",
   } as const;
   const sourcePrisma = sourceMap[String(data.source)];
+
 
   const updated = await prisma.buyer.update({
     where: { id: params.id },
@@ -141,6 +140,7 @@ export async function PATCH(
           : undefined,
     },
   });
+
 
   const diff: Record<string, { old: unknown; new: unknown }> = {};
   (Object.keys(updated) as (keyof typeof updated)[]).forEach((k) => {
